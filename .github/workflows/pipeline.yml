@@ -1,0 +1,24 @@
+name: Testing Github workflow for running
+
+on:
+  push:
+    branches: [development]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: action/checkout@v5
+
+      - name: Setup Node.JS
+        uses: action/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Installing dependencies
+        run: npm install+
+
+      - name: Testing enviroment
+        run: npm run test
